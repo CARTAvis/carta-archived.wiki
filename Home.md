@@ -2,9 +2,9 @@ Welcome to the carta wiki!
 
 Right now this is a collection of random links. We'll organize these in the future.
 
-[[pfederl's Building Instructions]]
+[[Building Instructions]]
 
-[[pfederl's Carta Building Instructions revised]]
+[[Carta Building Instructions]]
 
 [[CASA CARTA Data Analysis]]
 
