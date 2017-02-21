@@ -2,15 +2,11 @@ Welcome to the carta wiki!
 
 Right now this is a collection of random links. We'll organize these in the future.
 
-[[Building Instructions]]
+[Introduction to writing code to CARTA](http://carta-viewer.readthedocs.org/en/latest/)
 
-[[Carta Building Instructions]]
+[How to build CARTA in CentOS and Ubuntu](https://github.com/CARTAvis/carta/tree/toImproveBuild)
 
 [[CASA CARTA Data Analysis]]
-
-[ReadTheDocs](http://carta-viewer.readthedocs.org/en/latest/)
-
-[Binaries](http://carta-develop.ddns.net/)
 
 [[JavaScript Connector interface]]
 
