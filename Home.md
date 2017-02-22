@@ -9,5 +9,3 @@ Right now this is a collection of random links. We'll organize these in the futu
 [[CASA CARTA Data Analysis]]
 
 [[JavaScript Connector interface]]
-
-[[Building release mode - Pavol branch]]
