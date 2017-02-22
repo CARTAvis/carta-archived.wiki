@@ -1,1 +1,0 @@
-Notes on how to build/install casacore for use with CARTAvis

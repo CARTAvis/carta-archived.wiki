@@ -11,13 +11,12 @@
 *  Big data load
     *  Histogram defaults
 
-## v0.6.2 
+## v0.6.2 (last release, 07, Jun 2016)
 *  Qt save features to grab PDF / PNG
 *  CASA build integration
 *  `cartaview` CASA task finalization
 *  UI pass
 *  Code review process hands off to CASA project
-
 
 ## v0.7
 *  ROIs
@@ -32,7 +31,7 @@
 *  Image display features for images without the same coordinate grids.  
 *  Prototype `aplpy` deployment.
 
-## v1.0 
+## v1.0
 *  Performance pass of v0.8 and handoff to NRAO.
 
 ## v1.1
