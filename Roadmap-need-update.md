@@ -1,4 +1,26 @@
 
+### some release note:
+https://github.com/Astroua/CARTAvis/releases
+
+**v0.6**
+Integration with CASA image analysis libraries
+
+Release 0.6.0 number of bug fixes and integration with CASA image analysis libraries. When compiling, one has to be make sure that wcslib and cfirtsio libraries are in synch (same version) between CARTA and CASA builds.
+
+**v0.6.1
+
+Number of bug fixes, asynchronous histogram
+
+**v0.6.2
+Memory leaks fixed, selenium tests, new scripted client commands, other small fixes
+
+--
+
+The below content was updated on on 17 Feb 2016, need upate.
+Origin: https://github.com/Astroua/CARTAvis/wiki/Roadmap
+
+**Roadmap:**
+
 ## v0.6
 
 *  Current state of `susan` branch gets merged in.
