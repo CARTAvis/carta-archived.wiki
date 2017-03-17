@@ -122,6 +122,7 @@ wget -O gtest-1.7.0.zip https://github.com/google/googletest/archive/release-1.7
 unzip gtest-1.7.0.zip -d libsakura
 cd libsakura
 ln -s googletest-release-1.7.0 gtest
+mkdir build
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_DOC=BOOL:OFF -DSIMD_ARCH=SSE4 \
 -DEIGEN3_INCLUDE_DIR=/usr/local/Cellar/eigen@3.2/3.2.10/include/eigen3 ..
@@ -135,7 +136,7 @@ make install
 Build rpfits-2.24
 ```
 wget ftp://ftp.atnf.csiro.au/pub/software/rpfits/rpfits-2.24.tar.gz
-tar xvfz rpfits-2.24.tar.gz && mv rpfits cfitsio-src
+tar xvfz rpfits-2.24.tar.gz && mv rpfits rpfits-src
 mkdir -p rpfits/lib
 mkdir -p rpfits/include
 mkdir -p rpfits/bin
