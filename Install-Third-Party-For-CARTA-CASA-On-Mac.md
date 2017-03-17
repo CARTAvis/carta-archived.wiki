@@ -153,7 +153,7 @@ cp code/RPFITS.h ../rpfits/include/
 
 Reference source code: https://svn.cv.nrao.edu/svn/casa/trunk/code/.
 
-You should already follow github.com/CARTAvis/carta to build CARTA and casa and download casa source code by using buildcasa.sh in 
+You should already follow https://github.com/CARTAvis/carta to build CARTA and casa and download casa source code by using buildcasa.sh in
 
 The above installation of third-party libraries already are all the needed libraries to build CASA-code. In order to build whole the submodules, you need to
 
@@ -161,5 +161,11 @@ The above installation of third-party libraries already are all the needed libra
 
 2. Revert another commit, https://github.com/CARTAvis/carta/commit/c08c1c6a75d11d612ad1fc7196071de7f0832459
 
-2. Use CASA's MacPorts' pgplot to replace Homebrew's pgplot which will let the build whole code submodules fail.
+2. Use CASA's MacPorts' pgplot to replace Homebrew's pgplot which will let the build whole code submodules fail. Execute the following, its reference article is https://safe.nrao.edu/wiki/bin/view/Software/CASA/CasaEnvSetupOSX1011
 
+    ```
+    cd /opt/casa/ports
+    sudo curl -O http://www.asiaa.sinica.edu.tw/~tckang/casa/pgplot.diff
+    sudo svn patch pgplot.diff
+    sudo port -v selfupdate
+    ```
