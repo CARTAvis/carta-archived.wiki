@@ -149,11 +149,11 @@ cp rpfex rpfhdr ../rpfits/bin/
 cp code/RPFITS.h ../rpfits/include/
 ```
 
-### If you want to build whole submodules (folders) of casa-code
+### (Not necessary) If you want to build whole submodules (folders) of casa-code
 
 Reference source code: https://svn.cv.nrao.edu/svn/casa/trunk/code/.
 
-You should already follow https://github.com/CARTAvis/carta to build CARTA and casa and download casa source code by using buildcasa.sh in
+You should already follow https://github.com/CARTAvis/carta to build CARTA and casa and download casa source code by using `buildcasa.sh`.
 
 The above installation of third-party libraries already are all the needed libraries to build CASA-code. In order to build whole the submodules, you need to
 
@@ -168,4 +168,5 @@ The above installation of third-party libraries already are all the needed libra
     sudo curl -O http://www.asiaa.sinica.edu.tw/~tckang/casa/pgplot.diff
     sudo svn patch pgplot.diff
     sudo port -v selfupdate
+    sudo /opt/casa/02/bin/port install pgplot +gcc5
     ```
