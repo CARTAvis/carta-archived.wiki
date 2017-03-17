@@ -148,3 +148,18 @@ cp librpfits.a ../rpfits/lib/
 cp rpfex rpfhdr ../rpfits/bin/
 cp code/RPFITS.h ../rpfits/include/
 ```
+
+### If you want to build whole submodules (folders) of casa-code
+
+Reference source code: https://svn.cv.nrao.edu/svn/casa/trunk/code/.
+
+You should already follow github.com/CARTAvis/carta to build CARTA and casa and download casa source code by using buildcasa.sh in 
+
+The above installation of third-party libraries already are all the needed libraries to build CASA-code. In order to build whole the submodules, you need to
+
+1. Revert this commit https://github.com/CARTAvis/carta/commit/aa4b2d31946955eb17f4234a7055565f5643bcb6 and also delete `svn patch casacodereduce1.diff` in the code, seen in this commit.
+
+2. Revert another commit, https://github.com/CARTAvis/carta/commit/c08c1c6a75d11d612ad1fc7196071de7f0832459
+
+2. Use CASA's MacPorts' pgplot to replace Homebrew's pgplot which will let the build whole code submodules fail.
+
