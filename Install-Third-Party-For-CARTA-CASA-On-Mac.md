@@ -42,7 +42,7 @@ echo 'file:///opt/casa/ports [nosync]' > /opt/casa/02/etc/macports/sources.conf
 echo 'rsync://rsync.macports.org/release/ports [default]' >> /opt/casa/02/etc/macports/sources.conf
 
 # Update MacPorts
-sudo port -v selfupdate
+sudo /opt/casa/02/bin/port -v selfupdate
 ```
 
 ### Install some libraries of MacPorts into /opt/casa/02
