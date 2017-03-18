@@ -4,9 +4,9 @@ Right now this is a collection of random links. We'll organize these in the futu
 
 [Introduction to writing code to CARTA](http://carta-viewer.readthedocs.org/en/latest/)
 
-[How to build CARTA in CentOS and Ubuntu](https://github.com/CARTAvis/carta/tree/toImproveBuild)
+[How to build CARTA in Mac, CentOS and Ubuntu](https://github.com/CARTAvis/carta)
 
-[Prerequisites - Install Third party libraries for building CARTA & CASA ON Mac](https://github.com/CARTAvis/carta/wiki/Install-Third-Party-For-CARTA-CASA-On-Mac)
+[Prerequisites - Install Third party libraries for building CARTA & CASA On Mac](https://github.com/CARTAvis/carta/wiki/Install-Third-Party-For-CARTA-CASA-On-Mac)
 
 [[CASA CARTA Data Analysis]]
 
