@@ -77,6 +77,7 @@ Install from https://brew.sh/.
 ```
 ### Basic tools
 brew install cmake
+brew link --overwrite cmake
 brew install wget
 
 ### For CASA - submodule - casacore
