@@ -59,7 +59,7 @@ sudo mkdir -p /usr/local/include/dbus-cpp/dbus-cpp
 sudo ln -s /opt/casa/02/include/dbus-cpp /usr/local/include/dbus-cpp/dbus-cpp
 sudo ln -s /opt/casa/02/lib/libdbus-cpp.dylib /usr/local/lib/libdbus-cpp.dylib
 
-# For building CARTA
+# For building CARTA, these can be installed by ordinary Macports, too. 
 sudo /opt/casa/02/bin/port install flex  # 2.5.37
 sudo /opt/casa/02/bin/port install bison # 3.0.4
 ```
