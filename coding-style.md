@@ -192,7 +192,7 @@ Google and C++ Core both uses ISO standard-library style (lower case and undersc
 
 1. Indentation: 2 (new style) vs 4.
 2. File names. `lower case and underscore` vs `upper camel case`
-3. Variable Names. `lower case and underscore` vs `lower camel case`?
+3. Variable Names. `lower case and underscore + member variable with suffix"_"` vs `lower camel case`?
 
 # cpplint tools
 
