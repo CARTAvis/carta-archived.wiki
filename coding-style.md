@@ -10,7 +10,7 @@ Use [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript), need 
 
 # Google C++ Style Guide
 
-The plan is to follow this guide and use its convenient tool:
+The plan is to mainly follow this guide and use its convenient tool:
 https://google.github.io/styleguide/cppguide.html, some excerpt:
 
 ## Formatting
