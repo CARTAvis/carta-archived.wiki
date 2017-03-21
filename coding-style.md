@@ -210,7 +210,8 @@ Google and C++ Core both uses ISO standard-library style (lower case and undersc
 # cpplint tools
 
 Qt  Creator
-https://sourceforge.net/projects/qtc-cppcheck/
+http://doc.qt.io/qtcreator/creator-beautifier.html choose Artistic Style tool, then
+use its style=google http://astyle.sourceforge.net/astyle.html
 
 Atom
 https://atom.io/packages/linter-cpplint
