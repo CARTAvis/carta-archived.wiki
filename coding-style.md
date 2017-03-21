@@ -129,7 +129,7 @@ myusefulclass_test.cc // _unittest and _regtest are deprecated.
 ### Variable Names
 https://google.github.io/styleguide/cppguide.html#Variable_Names)
 
-The names of variables (including function parameters) and data members are all lowercase, with underscores between words. Data members of classes (but not structs) additionally have trailing underscores. For instance: a_local_variable, a_struct_data_member, a_class_data_member_
+The names of variables (including function parameters) and data members are all lowercase, with underscores between words. Data members of classes (but not structs) additionally have trailing underscores. For instance: a_local_variable, a_struct_data_member, **a_class_data_member_**
 
 #### Common Variable names
 
