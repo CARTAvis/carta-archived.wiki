@@ -140,6 +140,19 @@ string table_name;  // OK - uses underscore.
 string tablename;   // OK - all lowercase.
 string tableName;   // Bad - mixed case.
 ```
+#### Class Data Members
+
+Data members of classes, both static and non-static, are named like ordinary nonmember variables, but with a trailing underscore.
+
+```
+class TableInfo {
+  ...
+ private:
+  string table_name_;  // OK - underscore at end.
+  string tablename_;   // OK.
+  static Pool<TableInfo>* pool_;  // OK.
+};
+```
 
 ### Function Names
 https://google.github.io/styleguide/cppguide.html#Function_Names
