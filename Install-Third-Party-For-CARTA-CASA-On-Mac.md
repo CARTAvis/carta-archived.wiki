@@ -1,4 +1,4 @@
-## Install Xcode and get clang compiler
+## step1 - Install Xcode and get clang compiler
 
 To get c++ compilers (clang) on Mac (type g++ on Mac is linking to clang). Do the following,
 
@@ -18,7 +18,7 @@ This guide is plan to use Homebrew as the main package manager of third-party li
 
 **But we still need Macports to install some libraries which are missing from Homebrew**
 
-## Install CASA's MacPorts
+## step2 -Install CASA's MacPorts to install libraries needed by casa
 
 Referecne: https://safe.nrao.edu/wiki/bin/view/Software/CASA/CasaEnvSetupOSX1011. We will ignore some steps we do no need in the reference, since we will not build all **casa submodules**.
 
@@ -45,9 +45,9 @@ echo 'rsync://rsync.macports.org/release/ports [default]' >> /opt/casa/02/etc/ma
 sudo /opt/casa/02/bin/port -v selfupdate
 ```
 
-### Install some libraries of MacPorts into /opt/casa/02
+## step3 -Install some libraries of MacPorts into /opt/casa/02, needed by CASA and CARTA
 
-You can choose to use `export PATH=/opt/casa/02/bin:$PATH` to let the commands shorter.
+You can choose to use `export PATH=/opt/casa/02/bin:$PATH` to let the commands shorter. If you copy the following content to a script file, please use **sudo** to execute it.
 
 ```
 # For building casa target submodules,
@@ -64,15 +64,16 @@ sudo /opt/casa/02/bin/port install flex  # 2.5.37
 sudo /opt/casa/02/bin/port install bison # 3.0.4
 ```
 
-### Install Homebrew for building CASA
+## Install CASA's needed libraries before building CASA
+
+## step4 -Install Homebrew
 
 Install from https://brew.sh/.
 
-## Install needed libraries before building CASA
+### step5: Install the latest Java JDK. (TODO: JRE may be OK.)
+http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 
-### step1: Install the latest Java JDK. (TODO: JRE may be OK.)
-
-### step2: Install the following libraries from **Homebrew, can not use sudo !! ** 
+### step6: Install the following libraries from **Homebrew, can not use sudo !! ** 
 
 ```
 ### Basic tools
@@ -108,22 +109,17 @@ brew tap-pin cartr/qt4
 brew install qt # /usr/local/Cellar/qt/4.8.7_3
 export PATH=/usr/local/Cellar/qt/4.8.7_3/bin:$PATH
 
-brew install cartr/qt4/qwt-qt4
+## brew install cartr/qt4/qwt-qt4, somehow fail, so just build from source code. 
 ```
 
-### step2.5 create symbolic link for qwt-qt4
+### step7: build some needed libraries
+
+**cd `your-carta-work`/CARTAvis-externals/ThirdParty**, build libsakura, rpfits there. 
+
+If you copy the following as a script, please use `sudo` to execute it to install libsakura into default path, /usr/local. 
 
 ```
-mkdir -p /usr/local/opt/qwt-qt4/include
-sudo ln -s /usr/local/opt/qwt-qt4/lib/qwt.framework/Versions/6/Headers /usr/local/opt/qwt-qt4/include/qwt
-sudo ln -s /usr/local/opt/qwt-qt4/lib/qwt.framework/Versions/6/qwt /usr/local/opt/qwt-qt4/lib/qwt
-```
-
-### step3: build some needed libraries
-
-Build libsakura-4.0.2065 and install into default path, /usr/local
-
-```
+### part1, build libsakura-4.0.2065. 
 git clone https://github.com/grimmer0125/libsakura
 
 wget -O gtest-1.7.0.zip https://github.com/google/googletest/archive/release-1.7.0.zip
@@ -137,11 +133,12 @@ cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_DOC=BOOL:OFF -DSIMD_ARCH=SSE4 \
 make
 make apidoc
 sudo make install
+cd ../../
 
 ## in casa-code's cmake, its related parameter is -DLIBSAKURA_ROOT_DIR, but not need now since we install into /usr/local
-```
 
-Build rpfits-2.24
+
+### part2, Build rpfits-2.24, make sure you are still in `your-carta-work`/CARTAvis-externals/ThirdParty/
 ```
 wget ftp://ftp.atnf.csiro.au/pub/software/rpfits/rpfits-2.24.tar.gz
 tar xvfz rpfits-2.24.tar.gz && mv rpfits rpfits-src
