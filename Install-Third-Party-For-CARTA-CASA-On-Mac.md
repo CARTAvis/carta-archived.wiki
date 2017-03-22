@@ -108,7 +108,6 @@ brew install xerces-c
 brew tap cartr/qt4
 brew tap-pin cartr/qt4
 brew install qt # /usr/local/Cellar/qt/4.8.7_3
-export PATH=/usr/local/Cellar/qt/4.8.7_3/bin:$PATH
 
 ## brew install cartr/qt4/qwt-qt4, somehow fail, so just build from source code.
 ```
