@@ -22,7 +22,7 @@ This guide is plan to use Homebrew as the main package manager of third-party li
 
 Referecne: https://safe.nrao.edu/wiki/bin/view/Software/CASA/CasaEnvSetupOSX1011. We will ignore some steps we do no need in the reference, since we will not build all **casa submodules**.
 
-You can type one by one command, or save it as **macports.sh** to execute.
+You can type one by one command, or save it as script file, then **sudo sh macports.sh** to execute.
 ```
 # Download, Unpack and Install Macports
 curl -o MacPorts-2.3.4.tar.gz https://distfiles.macports.org/MacPorts/MacPorts-2.3.4.tar.gz
@@ -72,13 +72,18 @@ Install from https://brew.sh/.
 
 ### step1: Install the latest Java JDK. (TODO: JRE may be OK.)
 
-### step2: Install the following libraries from **Homebrew**
+### step2: Install the following libraries from **Homebrew, can not use sudo !! ** 
 
 ```
 ### Basic tools
 brew install cmake
 brew link --overwrite cmake
 brew install wget
+
+### For building libsakura
+brew install doxygen
+brew install eigen@3.2 ## eigen is 3.3.3 but its 3.3.3 is not compatible with libsakura 4.0.2065
+brew install log4cxx
 
 ### For CASA - submodule - casacore
 brew install gcc ## only use its gfortran
@@ -104,6 +109,11 @@ brew install qt # /usr/local/Cellar/qt/4.8.7_3
 export PATH=/usr/local/Cellar/qt/4.8.7_3/bin:$PATH
 
 brew install cartr/qt4/qwt-qt4
+```
+
+### step2.5 create symbolic link for qwt-qt4
+
+```
 mkdir -p /usr/local/opt/qwt-qt4/include
 sudo ln -s /usr/local/opt/qwt-qt4/lib/qwt.framework/Versions/6/Headers /usr/local/opt/qwt-qt4/include/qwt
 sudo ln -s /usr/local/opt/qwt-qt4/lib/qwt.framework/Versions/6/qwt /usr/local/opt/qwt-qt4/lib/qwt
@@ -112,11 +122,8 @@ sudo ln -s /usr/local/opt/qwt-qt4/lib/qwt.framework/Versions/6/qwt /usr/local/op
 ### step3: build some needed libraries
 
 Build libsakura-4.0.2065 and install into default path, /usr/local
-```
-brew install doxygen
-brew install eigen@3.2 ## eigen is 3.3.3 but its 3.3.3 is not compatible with libsakura 4.0.2065
-brew install log4cxx
 
+```
 git clone https://github.com/grimmer0125/libsakura
 
 wget -O gtest-1.7.0.zip https://github.com/google/googletest/archive/release-1.7.0.zip
@@ -129,7 +136,7 @@ cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_DOC=BOOL:OFF -DSIMD_ARCH=SSE4 \
 -DEIGEN3_INCLUDE_DIR=/usr/local/Cellar/eigen@3.2/3.2.10/include/eigen3 ..
 make
 make apidoc
-make install
+sudo make install
 
 ## in casa-code's cmake, its related parameter is -DLIBSAKURA_ROOT_DIR, but not need now since we install into /usr/local
 ```
