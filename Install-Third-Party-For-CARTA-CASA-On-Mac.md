@@ -59,7 +59,7 @@ sudo mkdir -p /usr/local/include/dbus-cpp/dbus-cpp
 sudo ln -s /opt/casa/02/include/dbus-cpp /usr/local/include/dbus-cpp/dbus-cpp
 sudo ln -s /opt/casa/02/lib/libdbus-cpp.dylib /usr/local/lib/libdbus-cpp.dylib
 
-# For building CARTA, these can be installed by ordinary Macports, too. 
+# For building CARTA, these can be installed by ordinary Macports, too.
 sudo /opt/casa/02/bin/port install flex  # 2.5.37
 sudo /opt/casa/02/bin/port install bison # 3.0.4
 ```
@@ -73,7 +73,7 @@ Install from https://brew.sh/.
 ### step5: Install the latest Java JDK. (TODO: JRE may be OK.)
 http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 
-### step6: Install the following libraries from **Homebrew, can not use sudo !! ** 
+### step6: Install the following libraries from **Homebrew, can not use sudo !! **
 
 ```
 ### Basic tools
@@ -109,17 +109,17 @@ brew tap-pin cartr/qt4
 brew install qt # /usr/local/Cellar/qt/4.8.7_3
 export PATH=/usr/local/Cellar/qt/4.8.7_3/bin:$PATH
 
-## brew install cartr/qt4/qwt-qt4, somehow fail, so just build from source code. 
+## brew install cartr/qt4/qwt-qt4, somehow fail, so just build from source code.
 ```
 
 ### step7: build some needed libraries
 
-**cd `your-carta-work`/CARTAvis-externals/ThirdParty**, build libsakura, rpfits there. 
+**cd `your-carta-work`/CARTAvis-externals/ThirdParty**, build libsakura, rpfits there.
 
-If you copy the following as a script, please use `sudo` to execute it to install libsakura into default path, /usr/local. 
+If you copy the following as a script, please use `sudo` to execute it to install libsakura into default path, /usr/local.
 
 ```
-### part1, build libsakura-4.0.2065. 
+### part1, build libsakura-4.0.2065.
 git clone https://github.com/grimmer0125/libsakura
 
 wget -O gtest-1.7.0.zip https://github.com/google/googletest/archive/release-1.7.0.zip
@@ -137,9 +137,8 @@ cd ../../
 
 ## in casa-code's cmake, its related parameter is -DLIBSAKURA_ROOT_DIR, but not need now since we install into /usr/local
 
-
 ### part2, Build rpfits-2.24, make sure you are still in `your-carta-work`/CARTAvis-externals/ThirdParty/
-```
+
 wget ftp://ftp.atnf.csiro.au/pub/software/rpfits/rpfits-2.24.tar.gz
 tar xvfz rpfits-2.24.tar.gz && mv rpfits rpfits-src
 mkdir -p rpfits/lib
