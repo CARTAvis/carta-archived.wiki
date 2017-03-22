@@ -53,7 +53,8 @@ You can choose to use `export PATH=/opt/casa/02/bin:$PATH` to let the commands s
 # For building casa target submodules,
 # actually they do not need these but we need these two to pass cmake's check succesfully.
 sudo /opt/casa/02/bin/port install dbus
-sudo /opt/casa/02/bin/port install dbus-cpp
+rm -rf /usr/local/lib/libdbus-cpp* # if old exists, this time will install fail
+sudo /opt/casa/02/bin/port install dbus-cpp 
 
 sudo mkdir -p /usr/local/include/dbus-cpp/dbus-cpp
 sudo ln -s /opt/casa/02/include/dbus-cpp /usr/local/include/dbus-cpp/dbus-cpp
