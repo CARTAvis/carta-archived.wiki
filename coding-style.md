@@ -2,11 +2,13 @@ Coding Standard [Draft]
 
 # Python
 
-Use [PEP 8](https://www.python.org/dev/peps/pep-0008/).
+Use [PEP 8](https://www.python.org/dev/peps/pep-0008/). 
 
 # JavaScript
 
 Use [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript), need check if it is compatible with [Qooxdoo](http://www.qooxdoo.org/).
+
+Please use ESLint (http://eslint.org/) as your linter tool. You can find its plugins for your IDE/Editors. 
 
 # Google C++ Style Guide
 
