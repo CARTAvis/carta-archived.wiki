@@ -1,4 +1,6 @@
-Note: the content is written by Erik Rosolowsky on 18 Nov 2015. https://github.com/CARTAvis/carta/wiki/CASA-CARTA-Data-Analysis
+Note: the below content is written by Erik Rosolowsky on 18 Nov 2015. https://github.com/CARTAvis/carta/wiki/CASA-CARTA-Data-Analysis
+
+***
 
 CARTA needs to furnish basic connections to CASA to be used for analytics.  The baseline case is to connect to the CASA [image analysis package](http://casa.nrao.edu/docs/UserMan/casa_cookbook007.html).  It seems like the easiest case is to base this around a selection of a region for a file that is available on disk (staying firmly in the CASA paradigm of everything-on-disk).  
 
