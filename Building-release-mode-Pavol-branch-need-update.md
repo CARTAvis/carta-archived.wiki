@@ -1,3 +1,7 @@
+The below content is edited on 15 Dec 2015, https://github.com/Astroua/CARTAvis/wiki/Building-release-mode---Pavol-branch, need update
+
+***
+
 Building release mode of carta:
 
 make a temporary directory for sources

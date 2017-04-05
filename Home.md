@@ -8,7 +8,7 @@ Right now this is a collection of random links. We'll organize these in the futu
 
 [Install Third party libraries for building CARTA & CASA On Mac](https://github.com/CARTAvis/carta/wiki/Install-Third-Party-For-CARTA-CASA-On-Mac)
 
-[Coding Style Draft](https://github.com/CARTAvis/carta/wiki/coding-style)
+[Coding Style - Draft](https://github.com/CARTAvis/carta/wiki/coding-style)
 
 [[CASA CARTA Data Analysis]]
 

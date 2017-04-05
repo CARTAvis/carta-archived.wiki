@@ -53,7 +53,8 @@ You can choose to use `export PATH=/opt/casa/02/bin:$PATH` to let the commands s
 # For building casa target submodules,
 # actually they do not need these but we need these two to pass cmake's check succesfully.
 sudo /opt/casa/02/bin/port install dbus
-sudo /opt/casa/02/bin/port install dbus-cpp
+rm -rf /usr/local/lib/libdbus-cpp* # if old exists, this time will install fail
+sudo /opt/casa/02/bin/port install dbus-cpp 
 
 sudo mkdir -p /usr/local/include/dbus-cpp/dbus-cpp
 sudo ln -s /opt/casa/02/include/dbus-cpp /usr/local/include/dbus-cpp/dbus-cpp
@@ -96,6 +97,8 @@ brew install readline
 
 # PGPLOT: 5.2.2_2.
 # We modify code's cmake to build without pgplot but the cmake's check is still there, so keep installing pgplot to pass the check. imageanalysis's testing code needs this but we remove the testing part of it. casacore's lattices' source codes have "pgplot" insdie but seems not need pgplot when compiling casacore
+// if you already have xquartz installed, it will not install again. this is needed by pgplot
+brew cask install xquartz 
 brew install pgplot
 
 brew install dbus # To pass cmake's check
@@ -107,7 +110,6 @@ brew install xerces-c
 brew tap cartr/qt4
 brew tap-pin cartr/qt4
 brew install qt # /usr/local/Cellar/qt/4.8.7_3
-export PATH=/usr/local/Cellar/qt/4.8.7_3/bin:$PATH
 
 ## brew install cartr/qt4/qwt-qt4, somehow fail, so just build from source code.
 ```
@@ -169,7 +171,7 @@ The above installation of third-party libraries already are all the needed libra
 
     ```
     cd /opt/casa/ports
-    sudo curl -O http://www.asiaa.sinica.edu.tw/~tckang/casa/pgplot.diff
+    // contact AISAA/NRAO to get the lateset diff
     sudo svn patch pgplot.diff
     sudo port -v selfupdate
     sudo /opt/casa/02/bin/port install pgplot +gcc5

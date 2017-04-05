@@ -8,6 +8,8 @@ Use [PEP 8](https://www.python.org/dev/peps/pep-0008/).
 
 Use [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript), need check if it is compatible with [Qooxdoo](http://www.qooxdoo.org/).
 
+Please use ESLint (http://eslint.org/) as your linter tool. You can find its plugins for your IDE/Editors.
+
 # C++
 
 The plan is to partial follow Google C++ Style Guide and use its convenient tool:
@@ -240,11 +242,13 @@ Google and C++ Core both uses ISO standard-library style (lower case and undersc
 2. File names. `lower case and underscore` vs `upper camel case`
 3. Variable Names. `lower case and underscore + member variable with suffix"_"` vs `lower camel case`?
 
-# cpplint tools
+# cpplint and other formatter tools
 
-Qt  Creator
-http://doc.qt.io/qtcreator/creator-beautifier.html choose Artistic Style tool, then
+Qt Creator
+http://doc.qt.io/qtcreator/creator-beautifier.html
+1. choose Artistic Style tool (seems not good enough, only google indent style)
 use its style=google http://astyle.sourceforge.net/astyle.html
+2. ClangFormat, https://clang.llvm.org/docs/ClangFormat.html, can base on google style to customize
 
 Atom
 https://atom.io/packages/linter-cpplint
