@@ -8,12 +8,35 @@ Use [PEP 8](https://www.python.org/dev/peps/pep-0008/).
 
 Use [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript), need check if it is compatible with [Qooxdoo](http://www.qooxdoo.org/).
 
-# Google C++ Style Guide
+# C++
 
-The plan is to mainly follow this guide and use its convenient tool:
-https://google.github.io/styleguide/cppguide.html, some excerpt:
+The plan is to partial follow Google C++ Style Guide and use its convenient tool:
+https://google.github.io/styleguide/cppguide.html
 
-## Formatting
+**Modification**
+1. Except some below items, use the **Formatting** rules from Google’s c++ Style guide e.g.
+    ```
+    for (int i = 0; i < kSomeNumber; ++i) {
+
+    }
+
+    bool result = DoSomething(averyveryveryverylongargument1,
+                          argument2, argument3);
+    ```
+2. Regarding **name convention**, use the existing style (will complement later), not Google's.
+3. Use curly braces for single conditional statements. e.g.
+    ```
+    if (true) {
+        x++;
+    }
+    ```
+4. Use **4 space** for indentation. Not google's 2 spaces.
+
+**Policy of new codes and existing codes**
+1. New code. Just use consistent coding style, not diverge anymore.
+2. Don't change only 1 line or partial of the existing function/class to fit the new style. Also, only when you need to modify the existing code to fix a bug, then you can refactor the whole function/class, otherwise just keep the existing codes.  
+
+## Google C++ Style Guide - Formatting
 
 ### Spaces vs. Tabs.
 
@@ -87,9 +110,19 @@ if (...) {
         argument3, argument4);
     ...
   }
-```              
+```        
 
-## Naming
+### Boolean Expressions
+
+```
+if (this_one_thing > this_other_thing &&
+    a_third_thing == a_fourth_thing &&
+    yet_another && last_one) {
+  ...
+}      
+```
+
+## Google C++ Style Guide - Naming (just a reference, use our existing naming style)
 https://google.github.io/styleguide/cppguide.html#Naming
 
 ### General Naming Rules
