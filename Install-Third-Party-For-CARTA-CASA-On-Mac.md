@@ -97,6 +97,8 @@ brew install readline
 
 # PGPLOT: 5.2.2_2.
 # We modify code's cmake to build without pgplot but the cmake's check is still there, so keep installing pgplot to pass the check. imageanalysis's testing code needs this but we remove the testing part of it. casacore's lattices' source codes have "pgplot" insdie but seems not need pgplot when compiling casacore
+// if you already have xquartz installed, it will not install again. this is needed by pgplot
+brew cask install xquartz 
 brew install pgplot
 
 brew install dbus # To pass cmake's check
@@ -169,7 +171,7 @@ The above installation of third-party libraries already are all the needed libra
 
     ```
     cd /opt/casa/ports
-    sudo curl -O http://www.asiaa.sinica.edu.tw/~tckang/casa/pgplot.diff
+    // contact AISAA/NRAO to get the lateset diff
     sudo svn patch pgplot.diff
     sudo port -v selfupdate
     sudo /opt/casa/02/bin/port install pgplot +gcc5
