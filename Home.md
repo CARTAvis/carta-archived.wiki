@@ -11,5 +11,3 @@ Right now this is a collection of random links. We'll organize these in the futu
 [Coding Style - Draft](https://github.com/CARTAvis/carta/wiki/coding-style)
 
 [[CASA CARTA Data Analysis]]
-
-[[JavaScript Connector interface]]
