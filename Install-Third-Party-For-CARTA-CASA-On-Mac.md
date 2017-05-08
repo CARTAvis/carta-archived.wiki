@@ -2,8 +2,8 @@
 
 To get c++ compilers (clang) on Mac (type g++ on Mac is linking to clang). Do the following,
 
-- Install Xcode 8 from **App Store**.
-- Launch Xcode 8 or type `xcodebuild -license` to accept the license
+- Install Xcode 7/8 from **App Store**.
+- Launch Xcode 7/8 or type `xcodebuild -license` to accept the license
 - Type `xcode-select --install` to install xcode command line tools.
 
 ## Homebrew vs Macports
