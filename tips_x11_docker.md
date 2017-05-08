@@ -1,3 +1,12 @@
+## You can try Ubuntu or CentOS
+
+Examples:
+```
+docker pull ubuntu:16.04 (tried and OK)
+docker pull ubuntu:14.04
+docker pull centos:7.3.1611 (tried and OK)
+docker pull centos:6.8
+```
 
 ## You can install xxlock and execute xclock to test if your x11 window works or not
 yum install xclock

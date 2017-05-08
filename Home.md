@@ -14,4 +14,5 @@ Right now this is a collection of random links. We'll organize these in the futu
 
 [Run dockerized CARTA within 5 minutes](https://github.com/CARTAvis/carta/wiki/docker-carta)
 
+To test anything by Docker way, either using ubunto or CentOS: 
 [Tips to run a desktop application which uses x11 window in Docker](tips_x11_docker)
