@@ -8,6 +8,27 @@ docker pull centos:7.3.1611 (tried and OK)
 docker pull centos:6.8
 ```
 
+## Docker run parameters
+
+Here is a part of the content, `dockerrun.sh`
+
+```
+docker run --rm -u 1000 -p 8080:8080 -p 9999:9999 -ti --name carta \
+-w="/home/developer" -e DISPLAY=$DISPLAYARG \
+-e SHELL="/bin/bash" \
+-v /tmp/.X11-unix:/tmp/.X11-unix -v $DIR/../../:/home/developer/src/CARTAvis \
+carta/cartabuild:base_20170105 /bin/bash
+```
+
+1. `-rm`: docker container will be closed when the terminal is closed.
+2. `-u 1000`: use non-root.
+3. `-p 8080:8080`: listen port mapping of CARTA server.
+4. `-ti`: terminal input/output.  
+5. `-e DISPLAY=$DISPLAYARG`: setup the x11 server of x11 window as the host machine's ip.
+6. `-v /tmp/.X11-unix:/tmp/.X11-unix`: about x11 setting, using mount volume of Docker.
+
+no.5 and no.6 are needed for running CARTA desktop in Docker way. 
+
 ## You can install xxlock and execute xclock to test if your x11 window works or not
 yum install xclock
 
@@ -32,8 +53,8 @@ yum install sudo less which
 ## Install needed x11 libraries on Ubuntu
 
 ```
-apt-get update 
-apt-get install -y x11-apps ## includes xclock 
+apt-get update
+apt-get install -y x11-apps ## includes xclock
 apt-get libx11-xcb-dev libdbus-1-3 ## needed by launching qt creator
 ```
 
