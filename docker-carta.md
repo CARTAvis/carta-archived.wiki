@@ -1,9 +1,9 @@
 
-### Download docker image
+### (optional) Download docker image first 
 CARTA docker image is on https://hub.docker.com/r/carta/cartabuild/, use one of the following to download
 
 1. docker pull carta/cartabuild:base_20170105
-2. use docker helper tool, https://github.com/docker/kitematic/releases to search and download docker image.
+2. use docker GUI helper tool, https://github.com/docker/kitematic/releases to search and download docker image.
 3. Not download now. When you `docker run` to create a `docker container process` which download its corresponding docker image which is not downloaded yet.
 
 ### Prerequisite 1-1: on Linux
@@ -30,7 +30,7 @@ For CARTA desktop, you need to do the extra following thing.
 
 1. put the license in the git project root folder.
 
-### Run dockerized CARTA-1: the common first several steps. Run docker container and build CARTA.
+### Run dockerized CARTA-1: the common first several steps. Run docker container and build CARTA
 
 1. in root folder, `./carta/scripts/dockerrun.sh` -> Going into docker container, if docker image is not download, it will automatically download
 2. in the terminal running this docker container, `~/src/CARTAvis/carta/scripts/dockerbuildcarta.sh 2`, your can change `2` to the number of your computer's cores and this is for `make -jN`.
@@ -41,9 +41,9 @@ For CARTA desktop, you need to do the extra following thing.
 
 In the terminal running dockerized CARTA, `~/src/CARTAvis/carta/scripts/dockerlaunchDesktop.sh`
 
-**(Optional) add your `fit image /casa image/miriad image files` to Carta Desktop**:
+**(Optional) add your `fit image /casa image/miriad image files` to CARTA Desktop**:
 1. put images under this git project folder path. it will map to ~deverloper/src/Cartavis, or
-2. you can use "./carta/scripts/dockerrun.sh yourimagefolderpath" to mount it to become the default image folder of carta in docker.
+2. you can use "./carta/scripts/dockerrun.sh yourimagefolderpath" to mount it to become the default image folder of CARTA in docker.
 
 ### Run dockerized CARTA-2-2: server version
 
@@ -63,4 +63,4 @@ You may need to change  “xhost + -> xhost +local:docker” for `dockerrun.sh`,
 
 ### The original and more detailed google document including Python interface part
 
-[How to Use Docker to run Carta desktop, server on Mac, Linux] (https://docs.google.com/document/d/1d8meTYMgXQYBryLp5zSsgmEfKseEOsTr3_YUjXFCVgs/edit)
+[How to Use Docker to run Carta desktop, server on Mac, Linux](https://docs.google.com/document/d/1d8meTYMgXQYBryLp5zSsgmEfKseEOsTr3_YUjXFCVgs/edit)
