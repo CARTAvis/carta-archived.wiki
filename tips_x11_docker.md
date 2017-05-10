@@ -27,7 +27,7 @@ carta/cartabuild:base_20170105 /bin/bash
 5. `-e DISPLAY=$DISPLAYARG`: setup the x11 server of x11 window as the host machine's ip.
 6. `-v /tmp/.X11-unix:/tmp/.X11-unix`: about x11 setting, using mount volume of Docker.
 
-no.5 and no.6 are needed for running CARTA desktop in Docker way. 
+no.5 and no.6 are needed for running CARTA desktop in Docker way. And the effect of no.5 (just x11 environment variable) can be setup in Docker container if you forget, but no.6 can not be setup once you launch this Docker container. 
 
 ## You can install xxlock and execute xclock to test if your x11 window works or not
 yum install xclock
