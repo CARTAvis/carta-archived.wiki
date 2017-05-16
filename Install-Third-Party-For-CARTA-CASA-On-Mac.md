@@ -74,7 +74,7 @@ Install from https://brew.sh/.
 ### step5: Install the latest Java JDK. (TODO: JRE may be OK.)
 http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 
-### step6: Install the following libraries from **Homebrew**, can not use sudo !! **
+### step6: Install the following libraries from **Homebrew**, can not use **sudo** !! 
 
 ```
 ### Basic tools
