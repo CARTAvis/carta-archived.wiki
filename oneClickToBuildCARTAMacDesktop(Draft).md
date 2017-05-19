@@ -1,11 +1,15 @@
+This is mainly for packaging CARTA and deploy, but it is OK to setup development environment at once, instead of following step by step in https://github.com/CARTAvis/carta/. 
+
+### Step1:
+
 curl -O https://raw.githubusercontent.com/CARTAvis/carta/upgradeToNewNamespace/carta/scripts/ci_mac.sh
 
-### Use "~/cartahome" as your carta working directory
+### Step2: Use "~/cartahome" as your carta working directory
 sudo sh ./ci_mac.sh
 Then it will be:
 `~/cartahome/CARTAvis` will be the git downloaded folder of CARTA. 
 
-### Use other places as the download folder. If it is $WhereYouWant, append as the 1st parameter
+### Step2-2: Use other places as the download folder. If it is $WhereYouWant, append as the 1st parameter
 sudo sh ./ci_mac.sh $WhereYouWant 
 
 ### The other optional parameters you can directly modify the `ci_mi.sh` script. We may supply the script's parameters way 
