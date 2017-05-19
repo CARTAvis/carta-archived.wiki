@@ -24,7 +24,7 @@ Or you can use Qt installer to install the version you want, then change the thi
 export CARTABUILDHOME=$cartawork/CARTAvis/build
 ```
 
-#### Which version of QtWebkit it use, the default:
+#### Which version of prebuilt QtWebkit it use, the default:
 
 ```
 export qtwebkit=qtwebkit-tp5-qt58-darwin-x64 
