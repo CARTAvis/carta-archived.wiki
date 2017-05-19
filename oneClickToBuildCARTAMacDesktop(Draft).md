@@ -58,3 +58,10 @@ function pause(){
   ## read -p "Press [Enter] key to continue"
 }
 ```
+
+### Which libraries need a long time to build or download
+
+1. Build Macports' flex 
+2. Build GSL from its source code
+3. Build CARTA
+4. others (e.g. download the source code of casa libs)
