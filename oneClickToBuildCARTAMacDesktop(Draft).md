@@ -16,7 +16,7 @@ sudo sh ./ci_mac.sh $WhereYouWant
 export QT5PATH=/usr/local/Cellar/qt/5.8.0_2
 ```
 
-Or you can use Qt installer to install the version you want, then change the this QT5PATH in the script, the execute this script. 
+Or you can use Qt installer to install the version you want, then change the this QT5PATH in the script, the execute this script. e.g. `export QT5PATH=~/Qt/5.8/clang_64`
 
 #### Put build folder inside source code folder, change it if you prefer other places. 
 
