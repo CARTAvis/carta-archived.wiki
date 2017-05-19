@@ -45,3 +45,12 @@ The globally installed libraries:
 1. GSL (/usr/local)
 2. libsakura (/usr/local)
 3. All homebrew packages (/usr/local/opt/), but they are installed very soon. 
+
+### Remove the debug pause function
+
+I setup some breakpoint(pause) to check each step, you can comment this line to let the script not stop
+```
+function pause(){
+  ## read -p "Press [Enter] key to continue"
+}
+```
