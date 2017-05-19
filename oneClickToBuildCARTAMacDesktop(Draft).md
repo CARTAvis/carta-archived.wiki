@@ -37,3 +37,11 @@ If you want to change to use different version, two things:
  
 ### Final app/dmg will be in /tmp/ 
 
+### What this script install
+
+Some libraries are installed by the `global way`, some are in the `$WhereYouWant/CARTAvis-externals/ThirdParty`, so most of them are in `your own local folder`. So if you choose different places to build for the next time, the results are independent. 
+
+The globally installed libraries:
+1. GSL (/usr/local)
+2. libsakura (/usr/local)
+3. All homebrew packages (/usr/local/opt/), but they are installed very soon. 
