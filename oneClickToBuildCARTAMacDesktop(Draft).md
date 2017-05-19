@@ -1,0 +1,39 @@
+curl -O https://raw.githubusercontent.com/CARTAvis/carta/upgradeToNewNamespace/carta/scripts/ci_mac.sh
+
+### Use "~/cartahome" as your carta working directory
+sudo sh ./ci_mac.sh
+Then it will be:
+`~/cartahome/CARTAvis` will be the git downloaded folder of CARTA. 
+
+### Use other places as the download folder. If it is $WhereYouWant, append as the 1st parameter
+sudo sh ./ci_mac.sh $WhereYouWant 
+
+### The other optional parameters you can directly modify the `ci_mi.sh` script. We may supply the script's parameters way 
+
+#### Qt library path, we use homebrew's Qt5.8 by default, it will download automatically. 
+
+```
+export QT5PATH=/usr/local/Cellar/qt/5.8.0_2
+```
+
+Or you can use Qt installer to install the version you want, then change the this QT5PATH in the script, the execute this script. 
+
+#### Put build folder inside source code folder, change it if you prefer other places. 
+
+```
+export CARTABUILDHOME=$cartawork/CARTAvis/build
+```
+
+#### Which version of QtWebkit it use, the default:
+
+```
+export qtwebkit=qtwebkit-tp5-qt58-darwin-x64 
+```
+
+If you want to change to use different version, two things:
+
+    1. change the path here, `wget https://github.com/annulen/webkit/releases/download/qtwebkit-tp5/$qtwebkit.tar.xz`, such as `https://github.com/annulen/webkit/releases/download/qtwebkit-tp4/qtwebkit-tp4-qt57-darwin.tar.xz`
+    2. `use export qtwebkit=qtwebkit-tp4-qt57-darwin`
+ 
+### Final app/dmg will be in /tmp/ 
+
