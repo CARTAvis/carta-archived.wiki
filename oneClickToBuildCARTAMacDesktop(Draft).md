@@ -1,3 +1,9 @@
+### Know issues
+
+1. default homebrew's Qt 5.8 will build CARTA successfully, but the final packaged can not be runnable on other macs. 
+
+2. The Qt 5.8 version which is from Qt installer, will fail to build QWT !!
+
 This is mainly for packaging CARTA and deploy, but it is OK to setup development environment at once, instead of following step by step in https://github.com/CARTAvis/carta/. 
 
 ### Step1:
