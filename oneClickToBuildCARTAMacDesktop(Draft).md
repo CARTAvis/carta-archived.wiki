@@ -4,7 +4,7 @@
 
 2. The Qt 5.8 version which is from Qt installer, will fail to build QWT !!
 
-3. Build: Qt 5.7 installed from Qt installer + Prebuilt QtWebkit Preview 4 on Mac 10.12 is OK, except regionDS9 is not working. 
+3. Build: Qt 5.7 installed from Qt installer + Prebuilt QtWebkit Preview 4 on Mac 10.12 is OK, all the functions are working except regionDS9 is not working, this is due to macports' flex becomes 2.6.1, not 2.5.37 anymore.  
 
 4. If we use homebrew's Qt 5.7 to build, packaging part will not pick up QtWebKit so final CARTA is not working. 
 
