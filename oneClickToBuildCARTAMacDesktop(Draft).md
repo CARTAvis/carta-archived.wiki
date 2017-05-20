@@ -4,6 +4,9 @@
 
 2. The Qt 5.8 version which is from Qt installer, will fail to build QWT !!
 
+Build: Qt 5.7 installed from Qt installer + Prebuilt QtWebkit Preview 4 on Mac 10.12 is OK, except regionDS9 is not working.  
+
+## Target
 This is mainly for packaging CARTA and deploy, but it is OK to setup development environment at once, instead of following step by step in https://github.com/CARTAvis/carta/. 
 
 ### Step1:
