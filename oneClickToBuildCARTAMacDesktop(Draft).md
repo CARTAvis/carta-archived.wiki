@@ -27,9 +27,9 @@ Install Qt from Qt installer if you prefer not to use the default Homebrew's qt 
 The either step2-1 or step2-2,
 
 ### Step2-1: Use "~/cartahome" as your carta working directory
-sudo sh ./ci_mac.sh
-Then it will be:
-`~/cartahome/CARTAvis` will be the git downloaded folder of CARTA. 
+`sudo sh ./ci_mac.sh`
+
+Then the folder, `~/cartahome/CARTAvis` will be the git downloaded folder of CARTA. 
 
 ### Step2-2: Use other places as the download folder. If it is $WhereYouWant, append as the 1st parameter
 sudo sh ./ci_mac.sh $WhereYouWant 
