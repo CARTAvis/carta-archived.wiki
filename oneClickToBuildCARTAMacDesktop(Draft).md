@@ -1,21 +1,32 @@
 ### Know issues
 
-1. homebrew's Qt 5.8 will build CARTA successfully, but the final packaged can not be runnable on other macs. 
+1. homebrew's Qt 5.7/5.8 will build CARTA successfully, but the final packaged can not be runnable on other macs, fixed and waitting for testing
 
-2. The Qt 5.8 version which is from Qt installer, will fail to build QWT !!
+2. The Qt 5.8 version which is from Qt installer, will fail to build QWT !! #154
 
-3. Build: Qt 5.7 installed from Qt installer + Prebuilt QtWebkit Preview 4 on Mac 10.12 is OK, all the functions are working except regionDS9 is not working, this is due to macports' flex becomes 2.6.1, not 2.5.37 anymore.  
+3. [x] Build: Qt 5.7 installed from Qt installer + Prebuilt QtWebkit Preview 4 on Mac 10.12 is OK, all the functions are working except regionDS9 is not working, this is due to macports' flex becomes 2.6.1, not 2.5.37 anymore. Fixed  
 
-4. If we use homebrew's Qt 5.7 to build, packaging part will not pick up QtWebKit so final CARTA is not working. 
+4. [x] If we use homebrew's Qt 5.7 to build, packaging part will not pick up QtWebKit so final CARTA is not working. Fixed.
 
 ## Target
 This is mainly for packaging CARTA and deploy, but it is OK to setup development environment at once, instead of following step by step in https://github.com/CARTAvis/carta/. 
 
+### Step0:
+
+Setup xcode and cpp compiler if you have not setup. Follow, https://github.com/CARTAvis/carta/wiki/Install-Third-Party-For-CARTA-CASA-On-Mac#step1---install-xcode-and-get-clang-compiler
+
+Install Qt from Qt installer if you prefer not to use the default Homebrew's qt which will be installed automatically by the following scripts, or you can accept homebrew'qt but want to install Qt Creator from qt installer. Key points:
+1. (optional) choose Qt 5.7 and uncheck the other qt version to reduce the installation time. Please remember to setupt `QT5PATH` in the following script. 
+2. uncheck some useless SDK, e.g. iOS 
+3. Qt creator is installed by default, when using Qt installer. 
+
 ### Step1:
 
-curl -O https://raw.githubusercontent.com/CARTAvis/carta/upgradeToNewNamespace/carta/scripts/ci_mac.sh
+`curl -O https://raw.githubusercontent.com/CARTAvis/carta/upgradeToNewNamespace/carta/scripts/ci_mac.sh`
 
-### Step2: Use "~/cartahome" as your carta working directory
+The either step2-1 or step2-2,
+
+### Step2-1: Use "~/cartahome" as your carta working directory
 sudo sh ./ci_mac.sh
 Then it will be:
 `~/cartahome/CARTAvis` will be the git downloaded folder of CARTA. 
@@ -23,9 +34,9 @@ Then it will be:
 ### Step2-2: Use other places as the download folder. If it is $WhereYouWant, append as the 1st parameter
 sudo sh ./ci_mac.sh $WhereYouWant 
 
-### The other optional parameters you can directly modify the `ci_mi.sh` script. We may supply the script's parameters way 
+### The other optional parameters you can directly modify the `ci_mi.sh` script. We may supply the script's parameters way. 
 
-#### Qt library path, we use homebrew's Qt5.8 by default, it will download automatically. 
+#### Parameter- Qt library path, we use homebrew's Qt5.8 by default, it will download automatically. 
 
 ```
 export QT5PATH=/usr/local/Cellar/qt/5.8.0_2
@@ -33,13 +44,13 @@ export QT5PATH=/usr/local/Cellar/qt/5.8.0_2
 
 Or you can use Qt installer to install the version you want, then change the this QT5PATH in the script, the execute this script. e.g. `export QT5PATH=~/Qt/5.8/clang_64`
 
-#### Put build folder inside source code folder, change it if you prefer other places. 
+#### Parameter- Put build folder inside source code folder, change it if you prefer other places. 
 
 ```
 export CARTABUILDHOME=$cartawork/CARTAvis/build
 ```
 
-#### Which version of prebuilt QtWebkit it use, the default:
+#### Parameter- Which version of prebuilt QtWebkit it use, the default:
 
 ```
 export qtwebkit=qtwebkit-tp5-qt58-darwin-x64 
@@ -50,7 +61,7 @@ If you want to change to use different version, two things:
     1. change the path here, `wget https://github.com/annulen/webkit/releases/download/qtwebkit-tp5/$qtwebkit.tar.xz`, such as `https://github.com/annulen/webkit/releases/download/qtwebkit-tp4/qtwebkit-tp4-qt57-darwin.tar.xz`
     2. `use export qtwebkit=qtwebkit-tp4-qt57-darwin`
  
-### Final app/dmg will be in /tmp/ 
+### Final app/dmg will be in /tmp/ & Final dmg will be the same folder of this script, ci_mac.sh
 
 ### What this script install
 
@@ -61,18 +72,18 @@ The globally installed libraries:
 2. libsakura (/usr/local)
 3. All homebrew packages (/usr/local/opt/), but they are installed very soon. 
 
-### Remove the debug pause function
+### Resume the debug pause function
 
-I setup some breakpoint(pause) to check each step, you can comment this line to let the script not stop
+I setup some breakpoint(pause) to check each step, you can uncomment this line to let the script stop
 ```
 function pause(){
-  ## read -p "Press [Enter] key to continue"
+  read -p "Press [Enter] key to continue"
 }
 ```
 
 ### Which libraries need a long time to build or download
 
-1. Build Macports' flex 
-2. Build GSL from its source code
-3. Build CARTA
-4. others (e.g. download the source code of casa libs)
+1. Build GSL from its source code
+2. Build CARTA
+3. Build ast, casacore, casa-code
+3. others (e.g. download the source code of casa libs)
