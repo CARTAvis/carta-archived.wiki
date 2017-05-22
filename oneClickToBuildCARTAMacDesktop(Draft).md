@@ -83,3 +83,7 @@ function pause(){
 2. Build CARTA
 3. Build ast, casacore, casa-code
 3. others (e.g. download the source code of casa libs)
+
+#### homebrew tips
+
+`brew list -1 | xargs brew rm`
