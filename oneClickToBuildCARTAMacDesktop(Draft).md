@@ -20,18 +20,24 @@ Install Qt from Qt installer if you prefer not to use the default Homebrew's qt 
 2. uncheck some useless SDK, e.g. iOS 
 3. Qt creator is installed by default, when using Qt installer. 
 
-### Step1:
+### Step1: Check if you have conflict/old version of some libs needed by CARTA
+
+Conflict: We will prepare the list to let you check, since CARTA starts to fix the version of 3 party libs. 
+
+Old: We will move most of 3 party libs to CARTAvis/homebrew-tap, but you may have to manually remove the old version of some 3 party libs. Check this, https://github.com/CARTAvis/carta/wiki/oneClickToBuildCARTAMacDesktop%28Draft%29/_edit#homebrew-tips
+
+### Step2: Down all-in-one script
 
 `curl -O https://raw.githubusercontent.com/CARTAvis/carta/upgradeToNewNamespace/carta/scripts/ci_mac.sh`
 
 The either step2-1 or step2-2,
 
-### Step2-1: Use "~/cartahome" as your carta working directory
+### Step3-1: Use "~/cartahome" as your carta working directory
 `sudo sh ./ci_mac.sh`
 
 Then the folder, `~/cartahome/CARTAvis` will be the git downloaded folder of CARTA. 
 
-### Step2-2: Use other places as the download folder. If it is $WhereYouWant, append as the 1st parameter
+### Step3-2: Use other places as the download folder. If it is $WhereYouWant, append as the 1st parameter
 sudo sh ./ci_mac.sh $WhereYouWant 
 
 ### The other optional parameters you can directly modify the `ci_mi.sh` script. We may supply the script's parameters way. 
