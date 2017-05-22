@@ -50,17 +50,13 @@ Or you can use Qt installer to install the version you want, then change the thi
 export CARTABUILDHOME=$cartawork/CARTAvis/build
 ```
 
-#### Parameter- Which version of prebuilt QtWebkit it use, the default:
+#### Parameter- Which version/link of prebuilt QtWebkit it use, the default:
 
 ```
-export qtwebkit=qtwebkit-tp5-qt58-darwin-x64 
+export qtwebkit=qtwebkit-tp4-qt57-darwin 
+qtwebkitlink=https://github.com/annulen/webkit/releases/download/qtwebkit-tp4/qtwebkit-tp4-qt57-darwin.tar.xz
 ```
 
-If you want to change to use different version, two things:
-
-    1. change the path here, `wget https://github.com/annulen/webkit/releases/download/qtwebkit-tp5/$qtwebkit.tar.xz`, such as `https://github.com/annulen/webkit/releases/download/qtwebkit-tp4/qtwebkit-tp4-qt57-darwin.tar.xz`
-    2. `use export qtwebkit=qtwebkit-tp4-qt57-darwin`
- 
 ### Final app/dmg will be in /tmp/ & Final dmg will be the same folder of this script, ci_mac.sh
 
 ### What this script install
