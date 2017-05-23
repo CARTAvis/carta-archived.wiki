@@ -92,4 +92,21 @@ function pause(){
 
 #### homebrew tips
 
-`brew list -1 | xargs brew rm`
+remove all libs: `brew list -1 | xargs brew rm`
+
+CARTA's homebrew list (for those fixed version libs):
+qt@5.7: 5.7
+flex: 2.5.37
+textinfo:6.3, help2man:1.47.4, gettext: 0.19.8.1 (to build flex) 
+bison: 3.0.4
+gcc: 7.1 (to use its gfortran-7, we still use clang as cpp compiler)
+fftw: 3.3.6
+boost-python
+doxygen:1.8.13 (to build libsakura)
+eigen@3.2:3.2 (to build libsakura)
+
+log4cxx: 0.10
+pgplot: 5.2.2
+libxml2: 2.9.4
+xerces-c: 3.1.4
+dbus: 1.10.18
