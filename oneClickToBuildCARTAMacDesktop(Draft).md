@@ -32,7 +32,7 @@ Old: We will move most of 3 party libs to CARTAvis/homebrew-tap, but you may hav
 
 The either step2-1 or step2-2,
 
-### Step3-0: Setup your branch you want to download
+### Step3-0: (optional) Setup your branch you want to download
 
 In ci_mac.sh, the default is 
 ```
