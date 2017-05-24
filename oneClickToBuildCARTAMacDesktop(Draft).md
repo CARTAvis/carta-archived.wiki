@@ -32,6 +32,14 @@ Old: We will move most of 3 party libs to CARTAvis/homebrew-tap, but you may hav
 
 The either step2-1 or step2-2,
 
+### Step3-0: Setup your branch you want to download
+
+In ci_mac.sh, the default is 
+```
+branch=upgradeToNewNamespace
+```
+Now `upgradeToNewNamespace`, `develop` and any branch which is already merging the latest `develop` all have the latest internal build scripts and can be used. 
+
 ### Step3-1: Use "~/cartahome" as your carta working directory
 `sudo sh ./ci_mac.sh`
 
