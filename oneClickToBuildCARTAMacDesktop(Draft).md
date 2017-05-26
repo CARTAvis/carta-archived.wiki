@@ -26,7 +26,7 @@ Conflict: We will prepare the list to let you check, since CARTA starts to fix t
 
 Old: We will move most of 3 party libs to CARTAvis/homebrew-tap, but you may have to manually remove the old version of some 3 party libs. Check this, https://github.com/CARTAvis/carta/wiki/oneClickToBuildCARTAMacDesktop%28Draft%29/_edit#homebrew-tips
 
-### Step2: Down all-in-one script
+### Step2: Download all-in-one script
 
 `curl -O https://raw.githubusercontent.com/CARTAvis/carta/upgradeToNewNamespace/carta/scripts/ci_mac.sh`
 
