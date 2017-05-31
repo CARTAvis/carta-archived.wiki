@@ -30,9 +30,9 @@ Old: We will move most of 3 party libs to CARTAvis/homebrew-tap, but you may hav
 
 `curl -O https://raw.githubusercontent.com/CARTAvis/carta/upgradeToNewNamespace/carta/scripts/ci_mac.sh`
 
-The either step2-1 or step2-2,
+The either step3-1 or step3-2,
 
-### Step3-0: (optional) Setup your branch you want to download
+### Step3-0: (optional) Setup your branch you want to download, then build
 
 In ci_mac.sh, the default is 
 ```
@@ -70,6 +70,7 @@ export CARTABUILDHOME=$cartawork/CARTAvis/build
 export qtwebkit=qtwebkit-tp4-qt57-darwin 
 qtwebkitlink=https://github.com/annulen/webkit/releases/download/qtwebkit-tp4/qtwebkit-tp4-qt57-darwin.tar.xz
 ```
+#### CARTA is built for release. change qmake -config release NOSERVER=1 CARTA_BUILD_TYPE=release in ci_mac.sh if you want to build other types. 
 
 ### Final app/dmg will be in /tmp/ & Final dmg will be the same folder of this script, ci_mac.sh
 
