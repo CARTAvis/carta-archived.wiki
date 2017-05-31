@@ -110,7 +110,7 @@ CARTA's homebrew list (for those fixed version libs):
 * bison: 3.0.4
 * gcc: 7.1 (to use its gfortran-7, we still use clang as cpp compiler)
 * fftw: 3.3.6
-* boost-python
+* boost-python: 1.63.0 (homebrew will automatically install boost due to the dependency, and travis-ci has pre-installed boost by homebrew)
 * doxygen:1.8.13 (to build libsakura)
 * eigen@3.2:3.2 (to build libsakura)
 * log4cxx: 0.10
