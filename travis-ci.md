@@ -15,7 +15,7 @@ done: after triggering a build, travis-ci will build CARTA mac desktop and deplo
 ### Proposal-2: Just enable the auto-build feature, "Build pull request updates" on travis-ci. So every pull requests will get its auto-builds on travis-ci.  
 
 Two drawbacks:
-1. 1st time needs to build `Thirdparty` and `casa` (~ 40min), after that, e.g. 2nd time, it only needs to build CARTA and will use caches for `Thirdparty` and `casa`.
+1. 1st time needs to build `Thirdparty` and `casa` (~ 40min), after that, e.g. 2nd time, it only needs to build and deploy CARTA (~ 40min)and will use caches of `Thirdparty` and `casa`.
 2. Every update on this branch will trigger a build. 
 
 ### Proposal-3: Disable "Build pull request updates", submit a pull request, then do one of the following ways to trigger a build to test
