@@ -21,4 +21,3 @@ Two drawbacks:
 ### Proposal-3: Disable "Build pull request updates", submit a pull request, then do one of the following ways to trigger a build to test
 
 1. Enable "Build pull request updates" temporarily, then close this pull request, then re-open again, it will trigger a build. 
-2. use travis-ci API to trigger a build. 
