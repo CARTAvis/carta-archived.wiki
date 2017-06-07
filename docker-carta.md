@@ -4,7 +4,7 @@ CARTA docker image is on https://hub.docker.com/r/carta/cartabuild/, use one of 
 
 1. docker pull carta/cartabuild:base_20170105 or 20170603 (for new namespace of casa libs used by latest CARTA) #it is based on ubuntu 14.04+ gcc 4.8.4
 2. use docker GUI helper tool, https://github.com/docker/kitematic/releases to search and download docker image.
-3. Not download now. When you `docker run` to create a `docker container process` which download its corresponding docker image which is not downloaded yet.
+3. [Recommend] Not download now. When you `docker run` to create a `docker container process` which download its corresponding docker image which is not downloaded yet.
 
 ### Prerequisite 1-1: on Linux
 
