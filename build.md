@@ -106,39 +106,35 @@ cd `your-carta-work`, execute `sudo ./CARTAvis/carta/scripts/install3party.sh`
 
 ## Step5 - Build CASA libraries
 
+We modify the CMakeLists.txt of building casa-code submodue, so no need to install Qt 4.8, Java, DBus and Qwt 6.1.0 anymore for building casa.
+
 **Mac 10.11/10.12:**
 
-1. Use Homebrew and Macports to install needed libraries first, follow this guide,
-https://github.com/CARTAvis/carta/wiki/Install-Third-Party-For-CARTA-CASA-On-Mac
+1. Use Homebrew to install needed libraries first. (Work in progress, https://github.com/CARTAvis/carta/wiki/Install-Third-Party-For-CARTA-CASA-On-Mac is not update to date)
 
-2. `export PATH=/usr/local/Cellar/qt/4.8.7_3/bin:$PATH` to build qwt 6.1.0 in `buildscript.sh`
+2. ~~`export PATH=/usr/local/Cellar/qt/4.8.7_3/bin:$PATH` to build qwt 6.1.0 in `buildscript.sh`~~
 
 3. cd `your-carta-work`, execute `sudo ./CARTAvis/carta/scripts/buildcasa.sh`.
 
-4. After building CASA libraries, **brew unlink qt** to remove symbolic link of Qt 4.8 from `PATH`. Otherwise, it will find out Qt 4.8 headers and libs when building CARTA which only need Qt 5.3.2 or higher Qt.
+4. ~~After building CASA libraries, **brew unlink qt** to remove symbolic link of Qt 4.8 from `PATH`. Otherwise, it will find out Qt 4.8 headers and libs when building CARTA which only need Qt 5.3.2 or higher Qt.~~
 
 **CentOS 7:**
 
 The `buildcasa.sh` will use `yum` to install specific version of gcc, g++ compilers (4.9.2) and GFortran from casa yum repo. But of course you can use any installed build tools. Just specify the path of them into cmake flag of building casa part in `buildcasa.sh`.
 
 cd `your-carta-work`, execute
-`sudo ./CARTAvis/carta/scripts/buildcasa.sh`, which does the following things
+`sudo ./CARTAvis/carta/scripts/buildcasa.sh`, which does the following things (update later)
 
-1. Use **yum install qt-devel.x86_64 qt.x86_64** to get Qt 4.8.5.
-2. Use Qt 4.8.5 to build needed Qwt 6.1.0.
-3. svn checkout casa source code into `$CARTAWORKHOME/CARTAvis-externals/ThirdParty/casa/trunk/`, then use Qt 4.8.5 to build CASA libraries.
+1. ~~Use **yum install qt-devel.x86_64 qt.x86_64** to get Qt 4.8.5.~~
+2. ~~Use Qt 4.8.5 to build needed Qwt 6.1.0.~~
+3. ~~svn checkout casa source code into `$CARTAWORKHOME/CARTAvis-externals/ThirdParty/casa/trunk/`, then use Qt 4.8.5 to build CASA libraries.~~
 
 The default build flag for CASA I try is `make -j2`, and this is a compromise way. Only `make` is very slow but setting more than 2 let the possibility of building fail become higher, since to no official support of building casa. You can try other flags to build (e.g. `make` to guarantee success or more than `2`). Also `make -j` may not be the fatest (and it may also hang on your computers). The faster `n` in `make -j(n)` is according your environment and may be different.
 
 **Ubuntu 16.04:**
 
-Same as CentOS, use `apt-get install libqt4-dev` to install **Qt 4.8.7** (the build script has changed to use this but not test yet). More installable modules: `apt-get install libqt4-dev-tools qt4-doc qt4-designer qt4-qtconfig libqt4-debug? libqt4-gui?`.
-
-Old way (approved), previous version of `buildcasa` script, downloads the source code of Qt 4.8.5 (269MB) to build** and install it into `/usr/local/Trolltech/Qt-4.8.5/`, take hours. Keep in mind that you **can not** ignore executing the previous steps of `buildcasa.sh` which install some `dbus` related libraries which are needed by QtDbus module, which is neeed for **code submodule**.
-
 **TODO**:
-Now we switch to use `apt/yum` to install built Qt 4.8.x to build casa submodue, code. Need to investigate do they supply static version Qt lib? It may let final casa and needed Qt libs bigger. Ubuntu: check /usr/lib/x86_64-linux-gnu, seems not having static version, like libQtGui.a.   
-
+~Now we switch to use `apt/yum` to install built Qt 4.8.x to build casa submodue, code. Need to investigate do they supply static version Qt lib? It may let final casa and needed Qt libs bigger. Ubuntu: check /usr/lib/x86_64-linux-gnu, seems not having static version, like libQtGui.a.~   
 
 ### Some notes about Casa:
 

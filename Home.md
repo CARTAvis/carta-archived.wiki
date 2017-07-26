@@ -2,13 +2,26 @@ Welcome to the CARTA wiki!
 
 ### Build and Third party
 
-[How to build CARTA in Mac, CentOS and Ubuntu](https://github.com/CARTAvis/carta#introduction-to-build-run-and-deploy-desktop-ver-of-carta-viewer-on-mac-and-linux)
+We have several building documents for different cases.
 
-[Install Third party libraries for building CARTA & CASA On Mac](https://github.com/CARTAvis/carta/wiki/Install-Third-Party-For-CARTA-CASA-On-Mac)
+1. [Step by Step] build CARTA in CentOS and Ubuntu: https://github.com/CARTAvis/carta/wiki/build. It includes Mac platform but the section to install some needed libraries from Homebrew is not update to date.
+
+2. All in one script to build and packaging on Mac: https://github.com/CARTAvis/carta/wiki/oneClickToBuildCARTAMacDesktop
+    - This script will result in build but you can use it to complete every setting.
+    - This script does not exist in `develop` branch anymore but you still can download it to run. This article introduces how to do it.       
+
+3. On Travis CI, we uses `.travis.yml` to execute the following 4 scripts to produce auto Mac builds.
+    - ci_mac_thirdparty.sh
+    - ci_mac_buildcasa.sh
+    - ci_mac_buildcarta.sh
+    - ci_mac_packaging.sh
+    - ci_mac_common.sh (this is called by the other scripts)
+
+### Run dockerized CARTA
 
 [Run dockerized CARTA within 5 minutes](https://github.com/CARTAvis/carta/wiki/docker-carta)
 
-To test anything by Docker way, either using ubunto or CentOS:
+When using a Ubuntu or CentOS docker image
 [Tips to run a desktop application which uses x11 window in Docker](tips_x11_docker)
 
 ### Coding part
