@@ -1,3 +1,5 @@
+# Not update to date, do not use this. 
+
 ## step1 - Install Xcode and get clang compiler
 
 To get c++ compilers (clang) on Mac (type g++ on Mac is linking to clang). Do the following,
