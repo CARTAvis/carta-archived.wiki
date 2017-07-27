@@ -1,5 +1,5 @@
 
-We have not a complete guild to install everything in details for Server ver.
+We have not written a complete guide to install everything in details for Server ver.
 
 Her are some notes: from p14 ~ p18.
 http://slides.com/teng-chiehkang/deck-4#/4/14
