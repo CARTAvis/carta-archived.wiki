@@ -4,11 +4,13 @@ Welcome to the CARTA wiki!
 
 We have several building documents for different cases.
 
-1. [Step by Step] build CARTA in CentOS and Ubuntu: https://github.com/CARTAvis/carta/wiki/build. It includes Mac platform but the section to install some needed libraries from Homebrew is not update to date.
+1. [Step by Step] build CARTA Desktop in CentOS and Ubuntu: https://github.com/CARTAvis/carta/wiki/build. It includes Mac platform but the section to install some needed libraries from Homebrew is not update to date.
 
-2. All in one script to build and packaging on Mac: https://github.com/CARTAvis/carta/wiki/oneClickToBuildCARTAMacDesktop(Draft)
+2. All in one script to build and packaging Desktop version on Mac. Follow this guide, https://github.com/CARTAvis/carta/wiki/oneClickToBuildCARTAMacDesktop(Draft)
+    - This guide uses this script, https://github.com/CARTAvis/carta/blob/upgradeToNewNamespace/carta/scripts/ci_mac.sh.
     - This script will result in build but you can use it to complete every setting.
     - This script does not exist in `develop` branch anymore but you still can download it to run. This article introduces how to do it.       
+
 
 3. On Travis CI, we uses `.travis.yml` to execute the following 4 scripts to produce auto Mac builds.
     - ci_mac_thirdparty.sh
