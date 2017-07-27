@@ -1,4 +1,4 @@
-# Not update to date, do not use this. 
+# This has been update to the latest build steps. But not tested well.
 
 ## step1 - Install Xcode and get clang compiler
 
@@ -18,81 +18,55 @@ This guide is plan to use Homebrew as the main package manager of third-party li
 
 3. It tends to use system-built in libraries if it is possible, such as Mac's **c++-clang** compilers and Python. **Macports** tends to build and install a small OS in your system. The previous is a lightweight and less trouble way. Think about multiple version of Python issue.  
 
-**But we still need Macports to install some libraries which are missing from Homebrew**
+4. Travis CI only supports Homebrew.
 
-## step2 -Install CASA's MacPorts to install libraries needed by casa
+**So we just use Homebrew**
 
-Referecne: https://safe.nrao.edu/wiki/bin/view/Software/CASA/CasaEnvSetupOSX1011. We will ignore some steps we do no need in the reference, since we will not build all **casa submodules**.
+# Install CASA's needed libraries before building CASA
 
-You can type one by one command, or save it as script file, then **sudo sh macports.sh** to execute.
-```
-# Download, Unpack and Install Macports
-curl -o MacPorts-2.3.4.tar.gz https://distfiles.macports.org/MacPorts/MacPorts-2.3.4.tar.gz
-tar zxf MacPorts-2.3.4.tar.gz
-cd MacPorts-2.3.4
-./configure --prefix=/opt/casa/02 --with-macports-user=root --with-applications-dir=/opt/casa/02/Applications
-make
-sudo make install
-
-# Fetch Port Overlay
-cd /opt/casa
-sudo svn co https://svn.cv.nrao.edu/svn/macports/trunk/ports/
-
-# Configure MacPorts Source
-sudo chmod 777 /opt/casa/02/etc/macports/sources.conf
-echo 'file:///opt/casa/ports [nosync]' > /opt/casa/02/etc/macports/sources.conf
-echo 'rsync://rsync.macports.org/release/ports [default]' >> /opt/casa/02/etc/macports/sources.conf
-
-# Update MacPorts
-sudo /opt/casa/02/bin/port -v selfupdate
-```
-
-## step3 -Install some libraries of MacPorts into /opt/casa/02, needed by CASA and CARTA
-
-You can choose to use `export PATH=/opt/casa/02/bin:$PATH` to let the commands shorter. If you copy the following content to a script file, please use **sudo** to execute it.
-
-```
-# For building casa target submodules,
-# actually they do not need these but we need these two to pass cmake's check succesfully.
-sudo /opt/casa/02/bin/port install dbus
-rm -rf /usr/local/lib/libdbus-cpp* # if old exists, this time will install fail
-sudo /opt/casa/02/bin/port install dbus-cpp 
-
-sudo mkdir -p /usr/local/include/dbus-cpp/dbus-cpp
-sudo ln -s /opt/casa/02/include/dbus-cpp /usr/local/include/dbus-cpp/dbus-cpp
-sudo ln -s /opt/casa/02/lib/libdbus-cpp.dylib /usr/local/lib/libdbus-cpp.dylib
-
-# For building CARTA, these can be installed by ordinary Macports, too.
-sudo /opt/casa/02/bin/port install flex  # 2.5.37
-sudo /opt/casa/02/bin/port install bison # 3.0.4
-```
-
-## Install CASA's needed libraries before building CASA
-
-## step4 -Install Homebrew
+## step1 -Install Homebrew
 
 Install from https://brew.sh/.
 
-### step5: Install the latest Java JDK. (TODO: JRE may be OK.)
-http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
+### step2: Install the following libraries from **Homebrew**, can not use **sudo** !!
 
-### step6: Install the following libraries from **Homebrew**, can not use **sudo** !! 
+The below just are the reference. They are from
+
+1. https://github.com/CARTAvis/carta/blob/develop/carta/scripts/installLibsForCASAonMac.sh (where most are from)
+2. gcc, Qt and cmake.
 
 ```
 ### Basic tools
 brew install cmake
 brew link --overwrite cmake
-brew install wget
+
+## Not sure if the target three submodules need Qt but cmake's check will check if Qt exists
+if sw_vers -productVersion | grep 10.12 ; then
+  echo "it is 10.12"
+  brew install https://github.com/CARTAvis/homebrew-tap/releases/download/0.1/qt.5.7-5.7.1.sierra.bottle.tar.gz
+else
+  echo "it is 10.11"
+  brew install https://github.com/CARTAvis/homebrew-tap/releases/download/0.1/qt.5.7-5.7.1.el_capitan.bottle.tar.gz
+fi
 
 ### For building libsakura
-brew install doxygen
+brew install https://raw.githubusercontent.com/Homebrew/homebrew-core/0ee09d116505e7a5cbc4e2b94335fca82a69e146/Formula/doxygen.rb
 brew install eigen@3.2 ## eigen is 3.3.3 but its 3.3.3 is not compatible with libsakura 4.0.2065
-brew install log4cxx
+brew install https://raw.githubusercontent.com/Homebrew/homebrew-core/712fb0b23bad079214c28e325cd82548b216dcab/Formula/log4cxx.rb
+
+### For CASA - submodule - casacore & ast which is needed by CARTA
+## install gcc, only use its gfortran
+if sw_vers -productVersion | grep 10.12 ; then
+  echo "it is 10.12"
+  brew install https://github.com/CARTAvis/homebrew-tap/releases/download/0.1.2/gcc-7.1.0.sierra.bottle.tar.gz
+else
+  echo "it is 10.11"
+  brew install https://github.com/CARTAvis/homebrew-tap/releases/download/0.1.2/gcc-7.1.0.el_capitan.bottle.tar.gz
+fi
 
 ### For CASA - submodule - casacore
-brew install gcc ## only use its gfortran
-brew install fftw
-brew install boost-python ## also used by code submodules
+brew install https://raw.githubusercontent.com/Homebrew/homebrew-core/cb79fc2ec2c5fcebf35f7bf26bb7459c9f87ae0b/Formula/fftw.rb
+brew install https://raw.githubusercontent.com/Homebrew/homebrew-core/198f8903db0bb77f1b84e19e020c6f825210433d/Formula/boost-python.rb ## also used by code submodules
 
 ### For CASA - submodule - code - imageanalysis, stdcasa, components, the following all are needed by **submodule-code**
 brew install readline
@@ -100,23 +74,17 @@ brew install readline
 # PGPLOT: 5.2.2_2.
 # We modify code's cmake to build without pgplot but the cmake's check is still there, so keep installing pgplot to pass the check. imageanalysis's testing code needs this (`<casa/System/PGPlotter.h>`) but we remove the testing part of it. casacore's lattices' source codes have "pgplot" insdie but seems not need pgplot when compiling casacore
 // if you already have xquartz installed, it will not install again. this is needed by pgplot
-brew cask install xquartz 
-brew install pgplot
+brew cask install xquartz
+brew install --ignore-dependencies https://raw.githubusercontent.com/Homebrew/homebrew-core/1fa20e6da369410aa02a7d467ac0d24f36579d13/Formula/pgplot.rb
 
-brew install dbus # To pass cmake's check
+brew install https://raw.githubusercontent.com/Homebrew/homebrew-core/70cdd3ed9ab1e4b7721f9884d363745e46a68539/Formula/dbus.rb # To pass cmake's check
 
 brew install libxml2
-brew install xerces-c
+brew install https://raw.githubusercontent.com/Homebrew/homebrew-core/8bac3e33d64f57a18b328b8284d37cb40979c481/Formula/xerces-c.rb
 
-## Qt 4.8. Not sure if the target three submodules need Qt but cmake's check will check if Qt exists
-brew tap cartr/qt4
-brew tap-pin cartr/qt4
-brew install qt # /usr/local/Cellar/qt/4.8.7_3
-
-## brew install cartr/qt4/qwt-qt4, somehow fail, so just build from source code.
 ```
 
-### step7: build some needed libraries
+### step3: build some needed libraries
 
 **cd `your-carta-work`/CARTAvis-externals/ThirdParty**, build libsakura, rpfits there.
 
@@ -159,15 +127,10 @@ cp code/RPFITS.h ../rpfits/include/
 
 ### (Not necessary) If you want to build whole submodules (folders) of casa-code
 
-Reference source code: https://svn.cv.nrao.edu/svn/casa/trunk/code/.
+casa source code: https://open-bitbucket.nrao.edu/scm/casa/casa.git. We also use its submodule, https://github.com/casacore/casacore
 
-You should already follow https://github.com/CARTAvis/carta to build CARTA and casa and download casa source code by using `buildcasa.sh`.
-
-The above installation of third-party libraries already are all the needed libraries to build CASA-code. In order to build whole the submodules, you need to
-
-1. Revert this commit https://github.com/CARTAvis/carta/commit/aa4b2d31946955eb17f4234a7055565f5643bcb6 and also delete `svn patch casacodereduce1.diff` in the code, seen in this commit.
-
-2. Revert another commit, https://github.com/CARTAvis/carta/commit/c08c1c6a75d11d612ad1fc7196071de7f0832459
+Steps:
+1. comment `git apply casacodereduce3.diff` in `buildcasa.sh` of https://github.com/CARTAvis/carta
 
 2. Use CASA's MacPorts' pgplot to replace Homebrew's pgplot which will let the build whole code submodules fail. Execute the following, its reference article is https://safe.nrao.edu/wiki/bin/view/Software/CASA/CasaEnvSetupOSX1011
 
@@ -178,3 +141,5 @@ The above installation of third-party libraries already are all the needed libra
     sudo port -v selfupdate
     sudo /opt/casa/02/bin/port install pgplot +gcc5
     ```
+
+3. Build.
