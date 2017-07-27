@@ -2,11 +2,13 @@ url: https://travis-ci.org/CARTAvis/carta
 
 done: after triggering a build, travis-ci will build CARTA mac desktop and deploy to google drive
 
+- [ ] To check. Current travis-ci seems to build the commit of pull requests, not `the pull request + merging develop`. 
+
 ### How to trigger (will complement this part later)
 
-## How to get a travis-ci biuld to test before accepting pull requests (which means merging into develop branch)? See below proposals:
+## How to get a travis-ci build to test before accepting pull requests (which means merging into develop branch)? See below proposals:
 
-### Proposal-1: to speed up building the new feature or bug fixes in pull requests
+### Proposal-1 (current): to speed up building the new feature or bug fixes in pull requests
 
 1. disable autobuild for branch commit and pull requests    
 2. manually merge `feature branch`/`bug fix branch` which should belong to some pull requests into a `testing branch`.
