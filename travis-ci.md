@@ -1,8 +1,11 @@
 url: https://travis-ci.org/CARTAvis/carta
 
-done: after triggering a build, travis-ci will build CARTA mac desktop and deploy to google drive
+Done: after triggering a build, travis-ci will build CARTA mac desktop and deploy to google drive
 
 - [ ] To check. Current travis-ci seems to build the commit of pull requests, not `the pull request + merging develop`. 
+
+Notes:
+1. https://docs.travis-ci.com/user/caching/: If a branch does not have its own cache, Travis CI fetches the master branch cache.
 
 ### How to trigger (will complement this part later)
 
