@@ -1,6 +1,6 @@
 Welcome to the CARTA wiki!
 
-### Build and Third party
+### Build CARTA
 
 We have several building documents for different cases.
 
