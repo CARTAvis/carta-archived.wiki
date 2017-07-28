@@ -4,7 +4,7 @@ Welcome to the CARTA wiki!
 
 We have several building documents for different cases.
 
-1. [Step by Step] build CARTA Desktop on Mac, CentOS and Ubuntu: https://github.com/CARTAvis/carta/wiki/build. 
+1. [Step by Step] build CARTA Desktop on Mac, CentOS and Ubuntu: https://github.com/CARTAvis/carta/wiki/build. It includes some notes about building CARTA Server version. 
 
 2. All in one script to build and packaging Desktop version on Mac. Follow this guide, https://github.com/CARTAvis/carta/wiki/oneClickToBuildCARTAMacDesktop(Draft)
     - This guide uses this script, https://github.com/CARTAvis/carta/blob/upgradeToNewNamespace/carta/scripts/ci_mac.sh.
