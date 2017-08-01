@@ -51,7 +51,7 @@ In the terminal running dockerized CARTA, `~/src/CARTAvis/carta/scripts/dockerla
 2. Outside this terminal (docker), in your host machine, use your browser to open http://localhost:8080, then login your account
 3. (optional) If you want to use your fit images, you can mount as like this, “./carta/scripts/dockerrun.sh yourimagefolderpath”
 
-## FAQ
+## FAQ & Troubleshooting
 
 1. On Mac, You can not see any x11 window of CARTA desktop.
 
@@ -59,7 +59,7 @@ If you see some error messages like “can not connect to display:0, you may nee
 
 2. On Linux, You can not see any x11 window of CARTA desktop.
 
-You may need to change  “xhost + -> xhost +local:docker” for `dockerrun.sh`, then try again. This error happens on our trial for Ubuntu 15.04.
+You may need to change `xhost + -> xhost +local:docker` for `dockerrun.sh`, then try again. This error happens on our trial for Ubuntu 15.04. Additionally, you may need to setup `DISPLAYARG=${ip}":0"`.
 
 ### The original and more detailed google document including Python interface part
 
