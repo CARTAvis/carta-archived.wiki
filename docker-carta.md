@@ -59,7 +59,7 @@ If you see some error messages like “can not connect to display:0, you may nee
 
 2. On Linux, You can not see any x11 window of CARTA desktop.
 
-You may need to change `xhost + -> xhost +local:docker` for `dockerrun.sh`, then try again. This error happens on our trial for Ubuntu 15.04. Additionally, you may need to setup `DISPLAYARG=${ip}":0"`.
+You may need to change `xhost + -> xhost +local:docker` for `dockerrun.sh`, then try again. This error happens on our trial for Ubuntu 15.04. Additionally, you may need to setup `DISPLAYARG=${ip}":0"`, ip is your local machine's ip (e.g. 196.168.1.123).
 
 ### The original and more detailed google document including Python interface part
 
