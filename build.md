@@ -140,12 +140,11 @@ The default build flag for CASA I try is `make -j2`, and this is a compromise wa
 
 #### 1.CARTA use two submodule of Casa
 
-The main code repo of Casa is https://svn.cv.nrao.edu/svn/casa/trunk/
+The main code repo of Casa is https://open-bitbucket.nrao.edu/scm/casa/casa.git  ~~https://svn.cv.nrao.edu/svn/casa/trunk/~~
 
 There are some main submodule
 
-1. casacore: in trunk, svn external of the above url. It is in GitHub and also can be cloned by Git (GitHub supplies svn).
-    https://github.com/casacore/casacore
+1. casacore: https://github.com/casacore/casacore, ~~in trunk, svn external of the above url~~ a git submodule of the above git repo. ~~and also can be cloned by Git (GitHub supplies svn).~~   
 2. code (reply on casacore)
 3. gcwrap
 4. asap (in trunk, it uses svn external)
