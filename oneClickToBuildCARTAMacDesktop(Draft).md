@@ -34,19 +34,19 @@ The either step3-1 or step3-2,
 
 ### Step3-0: (optional) Setup your branch you want to download, then build
 
-In ci_mac.sh, the default is 
+In local_mac_all.sh, the default is 
 ```
 branch=upgradeToNewNamespace
 ```
 Now `upgradeToNewNamespace`, `develop` and any branch which is already merging the latest `develop` all have the latest internal build scripts and can be used. 
 
 ### Step3-1: Use "~/cartahome" as your carta working directory
-`sudo sh ./ci_mac.sh`
+`sudo sh ./local_mac_all.sh`
 
 Then the folder, `~/cartahome/CARTAvis` will be the git downloaded folder of CARTA. 
 
 ### Step3-2: Use other places as the download folder. If it is $WhereYouWant, append as the 1st parameter
-sudo sh ./ci_mac.sh $WhereYouWant 
+sudo sh ./local_mac_all.sh $WhereYouWant 
 
 ### The other optional parameters you can directly modify the `ci_mi.sh` script. We may supply the script's parameters way. 
 
@@ -70,9 +70,9 @@ export CARTABUILDHOME=$cartawork/CARTAvis/build
 export qtwebkit=qtwebkit-tp4-qt57-darwin 
 qtwebkitlink=https://github.com/annulen/webkit/releases/download/qtwebkit-tp4/qtwebkit-tp4-qt57-darwin.tar.xz
 ```
-#### CARTA is built for release. change qmake -config release NOSERVER=1 CARTA_BUILD_TYPE=release in ci_mac.sh if you want to build other types. 
+#### CARTA is built for release. change qmake -config release NOSERVER=1 CARTA_BUILD_TYPE=release in local_mac_all.sh if you want to build other types. 
 
-### Final app/dmg will be in /tmp/ & Final dmg will be the same folder of this script, ci_mac.sh
+### Final app/dmg will be in /tmp/ & Final dmg will be the same folder of this script, local_mac_all.sh
 
 ### What this script install
 
