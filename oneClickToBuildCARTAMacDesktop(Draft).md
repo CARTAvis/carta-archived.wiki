@@ -28,7 +28,7 @@ Old: We will move most of 3 party libs to CARTAvis/homebrew-tap, but you may hav
 
 ### Step2: Download all-in-one script
 
-`curl -O https://raw.githubusercontent.com/CARTAvis/carta/upgradeToNewNamespace/carta/scripts/local_mac_all.sh.sh`
+`curl -O https://raw.githubusercontent.com/CARTAvis/carta/upgradeToNewNamespace/carta/scripts/local_mac_all.sh`
 
 The either step3-1 or step3-2,
 
