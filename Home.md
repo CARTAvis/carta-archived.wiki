@@ -36,11 +36,11 @@ When using a Ubuntu or CentOS docker image
 #### Build doxygen documents on Mac
 
 1. brew install graphviz
-2. brew install doxygen
+2. On Mac: `brew install doxygen`. Ubuntu: `apt-get install doxygen`. CentOS: `yum install doxygen`. 
 3. cd `your-carta-work`/CARTAvis/carta/cpp/docs
 4. mkdir -p ../../../docs/build/doxygen/
 5. doxygen Doxyfile
-6. open  ../../../docs/build/doxygen/html/index.html
+6. open  ../../../docs/build/doxygen/html/index.html (`your-carta-work`/CARTAvis/docs/build/doxygen/html/index.html)
 
 optional:
 setup `UML_LOOK = YES` in `Doxyfile`.
