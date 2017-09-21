@@ -33,7 +33,7 @@ When using a Ubuntu or CentOS docker image
 
 [Coding Style - Draft](https://github.com/CARTAvis/carta/wiki/coding-style)
 
-#### Build doxygen documents on Mac
+#### Build doxygen documents
 
 1. brew install graphviz
 2. On Mac: `brew install doxygen`. Ubuntu: `apt-get install doxygen`. CentOS: `yum install doxygen`. 
